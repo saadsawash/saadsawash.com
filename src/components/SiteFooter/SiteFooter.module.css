@@ -1,0 +1,25 @@
+.footer {
+  border-top: 1px solid var(--color-line-dark);
+  background: var(--color-charcoal);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: 34px var(--gutter) 44px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.item {
+  margin: 0;
+}
+
+.link:hover {
+  color: var(--color-cream);
+}

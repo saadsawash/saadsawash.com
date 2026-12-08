@@ -1,0 +1,56 @@
+.hero {
+  border-bottom: 1px solid var(--color-line-dark);
+}
+
+.inner {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: clamp(56px, 9vw, 110px) var(--gutter) clamp(56px, 8vw, 90px);
+}
+
+.intro {
+  max-width: 620px;
+  margin: 30px 0 42px;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 70px 0 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.org,
+.orgName {
+  font-weight: 600;
+  color: var(--color-cream);
+}
+
+.org::before,
+.former::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 14px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  vertical-align: middle;
+}
+
+/* The first organisation follows "Worked with" directly, without a dot. */
+.label + .org::before {
+  display: none;
+}

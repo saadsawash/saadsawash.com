@@ -1,0 +1,40 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 56px;
+}
+
+.quote {
+  margin: 0;
+  padding-left: 28px;
+  border-left: 1.5px solid var(--color-gold);
+}
+
+.text {
+  margin: 0;
+}
+
+.text p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.45;
+}
+
+.caption {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.name {
+  font-weight: 600;
+  color: var(--color-cream);
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

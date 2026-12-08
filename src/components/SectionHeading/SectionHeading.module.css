@@ -1,0 +1,73 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.center {
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 40px;
+  height: 1.5px;
+  background: var(--color-gold);
+}
+
+.dark {
+  color: var(--color-cream);
+}
+
+.light {
+  color: var(--color-charcoal);
+}
+
+.dark .eyebrow {
+  color: var(--color-muted);
+}
+
+/* Darker than the muted token so small text keeps 4.5:1 contrast on paper. */
+.light .eyebrow {
+  color: var(--color-ink-soft);
+}
+
+.heading,
+.display {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.heading {
+  font-size: clamp(32px, 4.4vw, 44px);
+  line-height: 1.12;
+}
+
+.display {
+  max-width: 900px;
+  font-size: clamp(44px, 7vw, 76px);
+  line-height: 1.04;
+}
+
+.accent {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+/* Gold text is too faint on paper at small sizes; a deeper gold keeps contrast. */
+.light .accent {
+  color: var(--color-gold-deep);
+}

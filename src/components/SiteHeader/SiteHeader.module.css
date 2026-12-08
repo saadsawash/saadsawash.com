@@ -1,0 +1,45 @@
+.header {
+  background: var(--color-charcoal);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: 28px var(--gutter);
+}
+
+.home {
+  display: block;
+  margin-right: auto;
+}
+
+.home img {
+  display: block;
+}
+
+.list {
+  display: flex;
+  gap: 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  font-size: 15px;
+  color: var(--color-muted);
+  transition: color 150ms ease;
+}
+
+.link:hover {
+  color: var(--color-cream);
+}
+
+@media (max-width: 760px) {
+  .nav {
+    display: none;
+  }
+}

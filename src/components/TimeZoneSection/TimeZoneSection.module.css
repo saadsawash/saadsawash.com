@@ -1,0 +1,94 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.copy {
+  max-width: 460px;
+  margin: 22px 0 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.panel {
+  min-width: 0;
+}
+
+.clock {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.time {
+  font-family: var(--font-serif);
+  font-size: clamp(64px, 8vw, 96px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.clockLabel {
+  font-size: 20px;
+  color: var(--color-muted);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row,
+.scale {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.row {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.track {
+  position: relative;
+  height: 10px;
+  border-radius: 2px;
+  background: rgb(237 230 218 / 7%);
+}
+
+.bar {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 2px;
+  background: rgb(237 230 218 / 28%);
+}
+
+.me {
+  background: var(--color-gold);
+}
+
+.scale {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* Labels sit under the track column, spread across its full width. */
+.ticks {
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}

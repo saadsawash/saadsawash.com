@@ -1,0 +1,69 @@
+.card {
+  overflow: hidden;
+  border: 1px solid var(--color-line-dark);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 628;
+  object-fit: cover;
+}
+
+.body {
+  padding: 28px 30px 32px;
+}
+
+.tag {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.name {
+  margin: 12px 0 0;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.summary {
+  margin: 12px 0 20px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  padding: 5px 10px;
+  border: 1px solid var(--color-line-dark);
+  border-radius: 3px;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 22px;
+}
+
+.link {
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--color-gold);
+  font-size: 14px;
+}

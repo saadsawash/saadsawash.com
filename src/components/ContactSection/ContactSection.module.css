@@ -1,0 +1,23 @@
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 20px;
+  text-align: center;
+}
+
+.copy {
+  margin: 22px 0 40px;
+  font-size: 19px;
+  color: var(--color-muted);
+}
+
+.email {
+  margin-top: 22px;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.email:hover {
+  color: var(--color-cream);
+}

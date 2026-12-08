@@ -2,11 +2,31 @@
   "name": "saadsawash.com",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=24.15"
+  },
+  "imports": {
+    "#*": [
+      "./*",
+      "./*.ts",
+      "./*.tsx"
+    ]
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint --max-warnings=0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:storybook": "vitest run --project storybook",
+    "test:e2e": "playwright test",
+    "test:watch": "vitest",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "build:strict": "node scripts/fail-on-warnings.mjs build",
+    "build-storybook:strict": "node scripts/fail-on-warnings.mjs build-storybook"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -14,12 +34,42 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@playwright/test": "1.65.2",
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/addon-vitest": "^11.0.3",
+    "@storybook/nextjs-vite": "^11.0.3",
+    "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
     "babel-plugin-react-compiler": "1.0.0",
-    "eslint": "^10",
+    "eslint": "^10.16.0",
     "eslint-config-next": "16.5.1",
-    "typescript": "^5"
+    "eslint-plugin-storybook": "^11.0.3",
+    "playwright": "1.65.2",
+    "storybook": "^11.0.3",
+    "typescript": "^5",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "eslint-plugin-import": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-react-hooks": {
+      "eslint": "$eslint"
+    }
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }

@@ -1,0 +1,33 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# saadsawash.com component library
+
+Every component on the site is built and documented here first. Each story is also a test:
+it renders in a real Chromium, runs its `play` checks, and fails on any accessibility violation.
+
+## Brand tokens
+
+All colors and type come from CSS variables in `src/app/globals.css`. Components never hardcode brand values.
+
+| Token | Value | Use |
+|---|---|---|
+| `--color-charcoal` | `#1B1A18` | Page background |
+| `--color-cream` | `#EDE6DA` | Main text on dark |
+| `--color-paper` | `#F6F2EA` | Light sections |
+| `--color-gold` | `#C8A96A` | Accents, primary buttons, focus ring |
+| `--color-muted` | `#A79F92` | Supporting text on dark |
+| `--color-muted-dark` | `#6E685E` | Supporting text on light |
+
+## Type
+
+- **Headlines:** Newsreader (`--font-serif`), self-hosted with `next/font`. It stands in for Sitka, which is used in the logo but can't be licensed for the web.
+- **Body:** the visitor's system sans (`--font-sans`), so there's nothing extra to download.
+- **Accent:** an italic gold phrase ends most headlines, as on the LinkedIn banner.
+
+## Conventions
+
+- One folder per component: `Component.tsx`, `Component.module.css`, `Component.stories.tsx`.
+- Copy lives in `src/content/site.ts`, never in components.
+- Sections that depend on unconfirmed content (testimonials, the performance note) render nothing until the content exists.

@@ -1,0 +1,51 @@
+.posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 28px;
+  margin: 50px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line-light);
+  list-style: none;
+}
+
+.post {
+  padding-top: 28px;
+}
+
+.meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-ink-soft);
+}
+
+.title {
+  margin: 10px 0 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.link {
+  background-image: linear-gradient(var(--color-gold), var(--color-gold));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1.5px;
+  transition: background-size 200ms ease;
+}
+
+.link:hover {
+  background-size: 100% 1.5px;
+}
+
+/* Planned posts: same layout, softer ink. Colors stay above 4.5:1 on paper. */
+.soon .title,
+.soon .meta {
+  color: var(--color-ink-soft);
+}
+
+@media (max-width: 760px) {
+  .posts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
