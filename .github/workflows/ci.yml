@@ -66,8 +66,19 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Restore Next.js build cache
+        id: next-cache
+        uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**') }}
+          restore-keys: nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
       - name: Build (fails on warnings)
         run: npm run build:strict
+        env:
+          # Next.js warns when it finds no build cache. That's expected only when nothing
+          # could be restored (first run, or after a dependency change evicts the cache).
+          ALLOW_COLD_NEXT_CACHE: ${{ steps.next-cache.outputs.cache-matched-key == '' }}
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v7
@@ -76,3 +87,5 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 14
+          # The build can fail before any test runs, leaving no report to upload.
+          if-no-files-found: ignore

@@ -18,6 +18,8 @@ if (!script || process.argv.length > 3) {
 const WARNING = /(⚠|\(!\)|│\s*▲|^\s*▲(?! Next\.js)|\bwarn(ing)?\b|DeprecationWarning)/i;
 // Known-harmless lines that contain the word "warn" without being warnings.
 const IGNORE = [/^npm notice/];
+// CI sets this only when no Next.js build cache could be restored, so the warning is expected.
+if (process.env.ALLOW_COLD_NEXT_CACHE === "true") IGNORE.push(/No build cache found/);
 
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 const child = spawn(`${npm} run ${script}`, { shell: true, env: { ...process.env, FORCE_COLOR: "0" } });
