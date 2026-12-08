@@ -4,12 +4,10 @@ import { ProcessSection } from "@/components/ProcessSection/ProcessSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection/TestimonialsSection";
 import { TimeZoneSection } from "@/components/TimeZoneSection/TimeZoneSection";
 import { WorkSection } from "@/components/WorkSection/WorkSection";
-import { WritingSection } from "@/components/WritingSection/WritingSection";
 import {
   contactEmail,
   hero,
   links,
-  posts,
   process,
   projects,
   replyTime,
@@ -28,7 +26,6 @@ export default function HomePage() {
       <ProcessSection steps={process} />
       <TestimonialsSection testimonials={testimonials} />
       <TimeZoneSection />
-      <WritingSection posts={posts} />
       <ContactSection email={contactEmail} projectHref={links.projectEmail} replyTime={replyTime} />
     </>
   );

@@ -10,7 +10,6 @@ const meta = preview.meta({
     nav: [
       { label: "Work", href: "#work" },
       { label: "How I work", href: "#how-i-work" },
-      { label: "Writing", href: "#writing" },
     ],
     cta: { label: "Start a project", href: "#contact" },
   },
@@ -21,7 +20,7 @@ export const Default = meta.story({
     await expect(canvas.getByRole("banner")).toBeInTheDocument();
     await expect(canvas.getByRole("link", { name: "Saad Sawash, home" })).toHaveAttribute("href", "/");
     const nav = canvas.getByRole("navigation", { name: "Main" });
-    await expect(nav.querySelectorAll("a")).toHaveLength(3);
+    await expect(nav.querySelectorAll("a")).toHaveLength(2);
     await expect(canvas.getByRole("link", { name: "Start a project" })).toHaveAttribute("href", "#contact");
   },
 });

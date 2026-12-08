@@ -42,8 +42,9 @@ scripts/        fail-on-warnings.mjs (used by the strict build scripts)
 
 ## Content still to confirm before launch
 
-Only confirmed promises go on the page. Testimonials stay hidden until real quotes (Dan M. Lee,
-Sinan Sari) are added to `src/content/site.ts`.
+Only confirmed promises go on the page. Testimonials are verbatim excerpts from LinkedIn
+recommendations. Project cards show "Read the case study" only once a project's `caseStudyHref` is set in
+`src/content/site.ts`.
 
 ## CI/CD
 

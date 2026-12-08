@@ -1,6 +1,8 @@
 import preview from "#.storybook/preview";
 import { expect } from "storybook/test";
 
+import { testimonials } from "@/content/site";
+
 import { TestimonialsSection } from "./TestimonialsSection";
 
 const meta = preview.meta({
@@ -8,18 +10,19 @@ const meta = preview.meta({
   component: TestimonialsSection,
 });
 
-/** Layout preview only. The live site shows real quotes from Saad's LinkedIn recommendations. */
-export const WithQuotes = meta.story({
-  args: {
-    testimonials: [
-      { quote: "Sample quote for layout review. Replace with real recommendation text.", name: "First Person", org: "Company A" },
-      { quote: "Second sample quote, a little longer, to check how two quotes of different lengths sit side by side.", name: "Second Person", org: "Company B" },
-    ],
-  },
+/** The quotes shown on the site, from Saad's LinkedIn recommendations. */
+export const Default = meta.story({
+  args: { testimonials },
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole("figure")).toHaveLength(2);
-    await expect(canvas.getByText("First Person")).toBeInTheDocument();
+    await expect(canvas.getAllByRole("figure")).toHaveLength(testimonials.length);
+    await expect(canvas.getByText("Dan M. Lee")).toBeInTheDocument();
+    await expect(canvas.getByText("Sinan Sari")).toBeInTheDocument();
   },
+});
+
+export const Mobile = meta.story({
+  args: { testimonials },
+  globals: { viewport: { value: "mobile1" } },
 });
 
 export const Empty = meta.story({

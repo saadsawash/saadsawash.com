@@ -34,7 +34,6 @@ export const viewport: Viewport = {
 const nav = [
   { label: "Work", href: "/#work" },
   { label: "How I work", href: "/#how-i-work" },
-  { label: "Writing", href: "/#writing" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

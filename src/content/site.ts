@@ -72,19 +72,20 @@ export const process: ProcessStep[] = [
 
 export type Testimonial = { quote: string; name: string; org: string };
 
-// Empty until Saad picks real quotes from his LinkedIn recommendations (Dan M. Lee, Sinan Sari).
-export const testimonials: Testimonial[] = [];
-
-export type Post = { title: string; date?: string; href?: string };
-
-export const posts: Post[] = [
+/** Verbatim excerpts from LinkedIn recommendations (Dan: Jul 6, 2025; Sinan: Jan 22, 2024). */
+export const testimonials: Testimonial[] = [
   {
-    title: "What it really costs to get paid in Iraq",
-    date: "Dec 2026",
-    href: "https://www.linkedin.com/feed/update/urn:li:activity:7536093387519660032/",
+    quote:
+      "Saad has a natural ability to bridge the gap between engineering and product. He asks the right questions, challenges assumptions thoughtfully, and brings clarity to ambiguity.",
+    name: "Dan M. Lee",
+    org: "YURA Health",
   },
-  { title: "Advice from my first tech-day talk, revisited" },
-  { title: "Building the EzCommerce website" },
+  {
+    quote:
+      "Saad is a talented software engineer… We shipped 4 products together and I enjoyed his contributions as well as proactiveness.",
+    name: "Sinan Sari",
+    org: "Horizon Labs",
+  },
 ];
 
 export const replyTime = "one working day";

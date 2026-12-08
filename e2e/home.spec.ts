@@ -41,8 +41,8 @@ test.describe("Homepage", () => {
     await expect(headings).toHaveText([
       "Real projects, start to finish.",
       "Reliable is a process, not a promise.",
+      "From the people I've worked with.",
       "Your morning, my afternoon.",
-      "Notes from the work.",
       "Have something to build? Let's talk.",
     ]);
   });
@@ -67,9 +67,9 @@ test.describe("Homepage", () => {
   test("section navigation scrolls to the section", async ({ page, isMobile }) => {
     test.skip(isMobile, "Section links are hidden on small screens.");
     await page.goto("/");
-    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Writing" }).click();
-    await expect(page).toHaveURL(/#writing$/);
-    await expect(page.locator("#writing")).toBeInViewport();
+    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "How I work" }).click();
+    await expect(page).toHaveURL(/#how-i-work$/);
+    await expect(page.locator("#how-i-work")).toBeInViewport();
   });
 
   test("on phones the nav collapses but the call to action stays", async ({ page, isMobile }) => {
