@@ -12,6 +12,14 @@ updates:
       testing:
         patterns: ["vitest", "@vitest/*", "playwright", "@playwright/test", "vite"]
     open-pull-requests-limit: 5
+    ignore:
+      # Node types must match the Node version the site runs on (24.x, see package.json).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint (via eslint-config-next) supports TypeScript < 6.1 only.
+      # Lift this once it supports the next major.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
