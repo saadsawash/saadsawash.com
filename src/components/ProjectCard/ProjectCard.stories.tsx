@@ -25,6 +25,7 @@ export const WithoutCaseStudy = meta.story({
     await expect(canvas.getByRole("heading", { level: 3, name: "EzCommerce" })).toBeInTheDocument();
     await expect(canvas.getByRole("img", { name: "The EzCommerce website homepage" })).toBeInTheDocument();
     await expect(canvas.queryByRole("link", { name: /case study/i })).toBeNull();
+    await expect(canvas.queryByRole("list")).toBeNull();
     const live = canvas.getByRole("link", { name: /Visit the live site/ });
     await expect(live).toHaveAttribute("href", "https://ezcommerce.us");
     await expect(live).toHaveAttribute("rel", "noopener noreferrer");

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
-import { hero, links, measuredLoadTime } from "@/content/site";
+import { hero, links } from "@/content/site";
 
 import { newsreader } from "./fonts";
 import "./globals.css";
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SiteHeader nav={nav} cta={{ label: "Start a project", href: "/#contact" }} />
         <main id="main">{children}</main>
-        <SiteFooter linkedinUrl={links.linkedin} loadTime={measuredLoadTime} />
+        <SiteFooter linkedinUrl={links.linkedin} />
       </body>
     </html>
   );

@@ -14,7 +14,6 @@ import {
   projects,
   replyTime,
   testimonials,
-  workingHours,
 } from "@/content/site";
 
 export default function HomePage() {
@@ -28,7 +27,7 @@ export default function HomePage() {
       <WorkSection projects={projects} />
       <ProcessSection steps={process} />
       <TestimonialsSection testimonials={testimonials} />
-      <TimeZoneSection workingHours={workingHours} />
+      <TimeZoneSection />
       <WritingSection posts={posts} />
       <ContactSection email={contactEmail} projectHref={links.projectEmail} replyTime={replyTime} />
     </>

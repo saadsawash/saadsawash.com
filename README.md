@@ -42,9 +42,8 @@ scripts/        fail-on-warnings.mjs (used by the strict build scripts)
 
 ## Content still to confirm before launch
 
-Marked `CONFIRM` in `src/content/site.ts`: update rhythm and demo day, working hours (assumed
-11:00 to 20:00 Kirkuk time) and reply time. Testimonials and the footer's load-time note stay hidden
-until real content is added.
+Only confirmed promises go on the page. Testimonials stay hidden until real quotes (Dan M. Lee,
+Sinan Sari) are added to `src/content/site.ts`.
 
 ## CI/CD
 

@@ -1,9 +1,8 @@
 /**
  * All homepage copy and data live here, so wording changes never touch components.
  *
- * Items marked "CONFIRM" are working assumptions from the approved mockup that Saad
- * still has to confirm before launch. Optional sections (testimonials, performance
- * note) stay hidden until real content is filled in, so nothing unverified ships.
+ * Only promises Saad has confirmed go on the page. Testimonials stay hidden until real
+ * quotes are filled in, so nothing unverified ships.
  */
 
 export const contactEmail = "saad@saadsawash.com";
@@ -56,19 +55,14 @@ export const projects: Project[] = [
 
 export type ProcessStep = { title: string; body: string };
 
-// CONFIRM: update rhythm (twice a week) and demo day (Friday), plus steps 1 and 4.
 export const process: ProcessStep[] = [
   {
     title: "Plan before code",
     body: "We agree on goals, pages and priorities in writing before I build anything.",
   },
   {
-    title: "Updates you can count on",
-    body: "A short written update twice a week, in plain English, with what's done and what's next.",
-  },
-  {
     title: "See it working early",
-    body: "A live preview link from the first week, plus a demo every Friday.",
+    body: "A live preview link from the first week, so you always see the real thing, not screenshots.",
   },
   {
     title: "Problems flagged early",
@@ -80,9 +74,6 @@ export type Testimonial = { quote: string; name: string; org: string };
 
 // Empty until Saad picks real quotes from his LinkedIn recommendations (Dan M. Lee, Sinan Sari).
 export const testimonials: Testimonial[] = [];
-
-/** Working hours in Kirkuk local time, 24-hour clock. CONFIRM: assumed 11:00–20:00. */
-export const workingHours = { start: 11, end: 20 } as const;
 
 export type Post = { title: string; date?: string; href?: string };
 
@@ -96,8 +87,4 @@ export const posts: Post[] = [
   { title: "Building the EzCommerce website" },
 ];
 
-// CONFIRM: reply time.
 export const replyTime = "one working day";
-
-/** Measured load time, e.g. "0.8s". Hidden until measured on the live site. */
-export const measuredLoadTime: string | null = null;

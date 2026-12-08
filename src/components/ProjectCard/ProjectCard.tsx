@@ -11,8 +11,6 @@ export type ProjectCardProps = {
   headingLevel?: 2 | 3;
 };
 
-const PROCESS = ["Brief", "Plan", "Build", "Result"] as const;
-
 /** A portfolio project: screenshot, client line, summary, and links to the live site and case study. */
 export function ProjectCard({ project, headingLevel = 3 }: ProjectCardProps) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
@@ -30,11 +28,6 @@ export function ProjectCard({ project, headingLevel = 3 }: ProjectCardProps) {
         <p className={styles.tag}>{project.tag}</p>
         <Heading className={styles.name}>{project.name}</Heading>
         <p className={styles.summary}>{project.summary}</p>
-        <ul className={styles.steps} aria-label="Case study covers">
-          {PROCESS.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ul>
         <div className={styles.links}>
           {project.caseStudyHref ? (
             <Link href={project.caseStudyHref} className={styles.link}>

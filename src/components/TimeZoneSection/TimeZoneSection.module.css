@@ -42,48 +42,31 @@
   list-style: none;
 }
 
-.row,
-.scale {
+.row {
   display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 16px;
-  align-items: center;
+  grid-template-columns: 110px auto 1fr;
+  gap: 20px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-line-dark);
 }
 
-.row {
-  margin-top: 14px;
+.city {
   font-size: 14px;
   color: var(--color-muted);
 }
 
-.track {
-  position: relative;
-  height: 10px;
-  border-radius: 2px;
-  background: rgb(237 230 218 / 7%);
+.rowTime {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
-.bar {
-  position: absolute;
-  inset-block: 0;
-  border-radius: 2px;
-  background: rgb(237 230 218 / 28%);
-}
-
-.me {
-  background: var(--color-gold);
-}
-
-.scale {
-  margin-top: 8px;
-  font-size: 12px;
+.diff {
+  justify-self: end;
+  font-size: 14px;
   color: var(--color-muted);
-}
-
-/* Labels sit under the track column, spread across its full width. */
-.ticks {
-  display: flex;
-  justify-content: space-between;
 }
 
 @media (max-width: 860px) {

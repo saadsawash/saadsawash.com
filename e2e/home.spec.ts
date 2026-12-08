@@ -18,7 +18,7 @@ test.describe("Homepage", () => {
       "Web apps, platforms and dashboards for growing businesses.",
     );
     // Wait for hydration: the live clock replaces the server placeholder.
-    await expect(page.getByRole("time")).toHaveText(/^\d{2}:\d{2}$/);
+    await expect(page.getByRole("time").first()).toHaveText(/^\d{2}:\d{2}$/);
     expect(problems).toEqual([]);
   });
 
@@ -27,6 +27,12 @@ test.describe("Homepage", () => {
     await expect(page).toHaveTitle("Saad Sawash · Web apps, platforms and dashboards for growing businesses");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /web apps, platforms/i);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://saadsawash.com");
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      /^https:\/\/saadsawash\.com\/opengraph-image\.png/,
+    );
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute("content", "1200");
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute("content", /Saad Sawash/);
   });
 
   test("shows every section in order", async ({ page }) => {
@@ -77,7 +83,7 @@ test.describe("Homepage", () => {
 });
 
 test.describe("Site files", () => {
-  for (const path of ["/robots.txt", "/sitemap.xml", "/icon.svg", "/apple-icon.png", "/favicon.ico"]) {
+  for (const path of ["/robots.txt", "/sitemap.xml", "/icon.svg", "/apple-icon.png", "/favicon.ico", "/opengraph-image.png"]) {
     test(`${path} is served`, async ({ request }) => {
       const response = await request.get(path);
       expect(response.status()).toBe(200);

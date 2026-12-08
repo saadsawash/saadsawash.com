@@ -14,14 +14,6 @@ const meta = preview.meta({
 export const Default = meta.story({
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("contentinfo")).toBeInTheDocument();
-    await expect(canvas.queryByText(/This site loads in/)).toBeNull();
     await expect(canvas.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", links.linkedin);
-  },
-});
-
-export const WithLoadTime = meta.story({
-  args: { loadTime: "0.8s" },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByText("This site loads in 0.8s and meets WCAG AA.")).toBeInTheDocument();
   },
 });
