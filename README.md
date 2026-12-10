@@ -34,17 +34,42 @@ src/
   app/          Routes, layout, metadata, icons, robots and sitemap
   components/   One folder per component: .tsx, .module.css, .stories.tsx
   content/      site.ts: all copy and data (edit wording here, not in components)
-  lib/          Pure helpers with unit tests (time zones)
+  lib/          Pure helpers with unit tests (time zones, structured data)
   docs/         Storybook docs pages
 e2e/            Playwright tests
 scripts/        fail-on-warnings.mjs (used by the strict build scripts)
 ```
 
-## Content still to confirm before launch
+## Content rules
 
 Only confirmed promises go on the page. Testimonials are verbatim excerpts from LinkedIn
-recommendations. Project cards show "Read the case study" only once a project's `caseStudyHref` is set in
-`src/content/site.ts`.
+recommendations. In `src/content/site.ts`, a project card shows its Stack row only once `stack` is set,
+and "Read the case study" only once `caseStudyHref` is set.
+
+## Security and SEO
+
+- **Headers:** `next.config.ts` sends a Content-Security-Policy (self-hosted assets only, no framing),
+  `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` on every route. Vercel adds HSTS.
+  If you add a third-party script, font or embed, allow its origin in the CSP or it will be blocked.
+- **Structured data:** the homepage includes schema.org `Person` JSON-LD built from `person` in
+  `src/content/site.ts`.
+- **404:** `src/app/not-found.tsx` renders the branded `NotFoundSection` for unknown URLs.
+
+## Domain and DNS
+
+`saadsawash.com` is registered at Namecheap and served by Vercel; `www` redirects (308) to the apex.
+
+| Record | Host | Points to |
+|---|---|---|
+| A | `@` | Vercel (`216.198.79.1`) |
+| CNAME | `www` | Vercel (project-specific `*.vercel-dns-017.com`, see Vercel → Domains) |
+| MX | `@` | Zoho Mail (`mx`, `mx2`, `mx3.zoho.com`), under Namecheap Mail Settings |
+| TXT | `@` | SPF: `v=spf1 include:zohomail.com ~all` |
+| TXT | `zmail._domainkey` | Zoho DKIM key (from Zoho Admin Console → Domains → Email Configuration) |
+| TXT | `_dmarc` | `v=DMARC1; p=none;` |
+
+Subdomains can point elsewhere (for example a CNAME to `<user>.github.io` for GitHub Pages) without
+affecting the main site or email.
 
 ## CI/CD
 

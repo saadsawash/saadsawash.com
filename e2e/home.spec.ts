@@ -81,6 +81,49 @@ test.describe("Homepage", () => {
   });
 });
 
+test.describe("Search engines", () => {
+  test("the homepage describes Saad as a schema.org Person", async ({ page }) => {
+    await page.goto("/");
+    const raw = await page.locator('script[type="application/ld+json"]').textContent();
+    const data = JSON.parse(raw ?? "{}");
+    expect(data).toMatchObject({
+      "@type": "Person",
+      name: "Saad Sawash",
+      url: "https://saadsawash.com",
+      sameAs: ["https://www.linkedin.com/in/saadsawash/"],
+    });
+  });
+});
+
+test.describe("Security headers", () => {
+  test("every page sends the security headers", async ({ request }) => {
+    for (const path of ["/", "/robots.txt", "/no-such-page"]) {
+      const headers = (await request.get(path)).headers();
+      expect(headers["content-security-policy"], path).toContain("frame-ancestors 'none'");
+      expect(headers["x-content-type-options"], path).toBe("nosniff");
+      expect(headers["referrer-policy"], path).toBe("strict-origin-when-cross-origin");
+      expect(headers["permissions-policy"], path).toContain("camera=()");
+    }
+  });
+});
+
+test.describe("Not found page", () => {
+  test("unknown URLs get a branded 404 with a way home", async ({ page }) => {
+    const problems = trackConsole(page);
+    const response = await page.goto("/no-such-page");
+    expect(response?.status()).toBe(404);
+    await expect(page).toHaveTitle("Page not found · Saad Sawash");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page doesn't exist.");
+    await page.getByRole("link", { name: "Go to the homepage" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Web apps, platforms and dashboards for growing businesses.",
+    );
+    // The 404 is not the expected-resource kind of error; only count other problems.
+    expect(problems.filter((p) => !p.includes("404"))).toEqual([]);
+  });
+});
+
 test.describe("Site files", () => {
   for (const path of ["/robots.txt", "/sitemap.xml", "/icon.svg", "/apple-icon.png", "/favicon.ico", "/opengraph-image.png"]) {
     test(`${path} is served`, async ({ request }) => {

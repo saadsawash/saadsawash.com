@@ -12,6 +12,16 @@ export const links = {
   projectEmail: `mailto:${contactEmail}?subject=${encodeURIComponent("New project")}`,
 } as const;
 
+/** Facts about Saad for search engines (structured data). Keep in step with the hero copy. */
+export const person = {
+  name: "Saad Sawash",
+  url: "https://saadsawash.com",
+  city: "Kirkuk",
+  country: "IQ",
+  /** The stack named in the hero intro. */
+  knowsAbout: ["React", "Next.js", "TypeScript", "Node.js", "Python"],
+} as const;
+
 export const hero = {
   eyebrow: "Full-Stack Software Engineer",
   title: "Web apps, platforms and dashboards",
