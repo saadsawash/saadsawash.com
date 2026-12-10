@@ -22,14 +22,14 @@ export const Default = meta.story({
     );
     await expect(canvas.getByRole("link", { name: "Start a project" })).toHaveAttribute("href", "#contact");
     await expect(canvas.getByRole("link", { name: "View LinkedIn profile" })).toHaveAttribute("target", "_blank");
-    await expect(canvas.getByText("Gate Training Center")).toBeInTheDocument();
+    await expect(canvas.getByText(/Gate Training Center/)).toBeInTheDocument();
   },
 });
 
 export const WithoutFormerRole = meta.story({
   args: { formerRole: undefined },
   play: async ({ canvas }) => {
-    await expect(canvas.queryByText("Gate Training Center")).toBeNull();
+    await expect(canvas.queryByText(/Gate Training Center/)).toBeNull();
   },
 });
 

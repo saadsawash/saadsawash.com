@@ -10,25 +10,28 @@ const meta = preview.meta({
   component: Section,
   args: {
     id: "example",
+    index: 1,
+    label: "Example",
     labelledBy: "example-title",
-    children: <SectionHeading id="example-title" eyebrow="Example" title="A section" accent="with a heading." />,
+    children: <SectionHeading id="example-title" title="A section heading" />,
   },
 });
 
-export const Dark = meta.story({
+export const Default = meta.story({
   play: async ({ canvas }) => {
-    const region = canvas.getByRole("region", { name: "A section with a heading." });
-    await expect(region).toHaveAttribute("data-tone", "dark");
+    await expect(canvas.getByRole("region", { name: "A section heading" })).toBeInTheDocument();
+    await expect(canvas.getByText("01")).toBeInTheDocument();
+    await expect(canvas.getByText("Example")).toBeInTheDocument();
   },
 });
 
-export const Light = meta.story({
-  args: {
-    tone: "light",
-    children: (
-      <SectionHeading id="example-title" tone="light" eyebrow="Example" title="A light section" accent="on paper." />
-    ),
+export const DoubleDigits = meta.story({
+  args: { index: 12, label: "Twelfth" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("12")).toBeInTheDocument();
   },
 });
 
-export const Divided = meta.story({ args: { divided: true } });
+export const Mobile = meta.story({
+  globals: { viewport: { value: "mobile1" } },
+});

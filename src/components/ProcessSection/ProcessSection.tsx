@@ -4,24 +4,18 @@ import type { ProcessStep } from "@/content/site";
 
 import styles from "./ProcessSection.module.css";
 
-export type ProcessSectionProps = { steps: ProcessStep[] };
+export type ProcessSectionProps = { steps: ProcessStep[]; index: number };
 
-/** "How I work": numbered, concrete working commitments on a light band. */
-export function ProcessSection({ steps }: ProcessSectionProps) {
+/** "How I work": numbered working commitments, one row each so the titles scan as a list. */
+export function ProcessSection({ steps, index }: ProcessSectionProps) {
   return (
-    <Section id="how-i-work" tone="light" labelledBy="how-title">
-      <SectionHeading
-        id="how-title"
-        tone="light"
-        eyebrow="How I work"
-        title="Reliable is a process,"
-        accent="not a promise."
-      />
+    <Section id="how-i-work" index={index} label="How I work" labelledBy="how-title">
+      <SectionHeading id="how-title" title="How a project runs with me" />
       <ol className={styles.steps}>
-        {steps.map((step, index) => (
+        {steps.map((step, i) => (
           <li key={step.title} className={styles.step}>
             <span className={styles.number} aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
+              {String(i + 1).padStart(2, "0")}
             </span>
             <h3 className={styles.title}>{step.title}</h3>
             <p className={styles.body}>{step.body}</p>

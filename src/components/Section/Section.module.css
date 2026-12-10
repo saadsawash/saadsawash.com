@@ -1,24 +1,48 @@
 .section {
-  padding-block: var(--section-space);
+  border-top: 1px solid var(--color-line-dark);
   scroll-margin-top: 24px;
 }
 
-.dark {
-  background: var(--color-charcoal);
-  color: var(--color-cream);
-}
-
-.light {
-  background: var(--color-paper);
-  color: var(--color-charcoal);
-}
-
-.divided {
-  border-top: 1px solid var(--color-line-dark);
-}
-
 .inner {
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  gap: var(--rail-gap);
   max-width: var(--content-width);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding: var(--section-space) var(--gutter);
+}
+
+.rail {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  /* Lines the label up with the first line of the heading beside it. */
+  padding-top: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+.number {
+  color: var(--color-gold);
+}
+
+.content {
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .rail {
+    position: static;
+    padding-top: 0;
+  }
 }

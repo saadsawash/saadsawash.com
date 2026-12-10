@@ -1,0 +1,36 @@
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-line-dark);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-line-dark);
+}
+
+.city {
+  color: var(--color-muted);
+}
+
+.time {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-cream);
+}
+
+.home .time {
+  color: var(--color-gold);
+}
+
+.diff {
+  justify-self: end;
+  color: var(--color-muted);
+}

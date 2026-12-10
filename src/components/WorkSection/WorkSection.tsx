@@ -5,14 +5,14 @@ import type { Project } from "@/content/site";
 
 import styles from "./WorkSection.module.css";
 
-export type WorkSectionProps = { projects: Project[] };
+export type WorkSectionProps = { projects: Project[]; index: number };
 
-/** "Selected work": the portfolio projects as large cards. */
-export function WorkSection({ projects }: WorkSectionProps) {
+/** "Work": the portfolio projects, one row each. */
+export function WorkSection({ projects, index }: WorkSectionProps) {
   return (
-    <Section id="work" labelledBy="work-title">
-      <SectionHeading id="work-title" eyebrow="Selected work" title="Real projects," accent="start to finish." />
-      <div className={styles.grid}>
+    <Section id="work" index={index} label="Work" labelledBy="work-title">
+      <SectionHeading id="work-title" title="Selected client projects" />
+      <div className={styles.list}>
         {projects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}

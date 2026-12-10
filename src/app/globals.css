@@ -15,13 +15,25 @@
   --color-ink-soft: #5b564e;
   --color-line-dark: rgb(237 230 218 / 12%);
   --color-line-light: #ddd5c7;
+  /* Reading text on charcoal: softer than cream, far brighter than muted (10:1). */
+  --color-text-soft: #cdc6ba;
 
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-plex-sans), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  --content-width: 1160px;
+  /* Type scale. Headings set their own sizes; everything else uses these. */
+  --text-body: 17px;
+  --text-lead: clamp(18px, 1.5vw, 20px);
+  --text-small: 15px;
+  --text-meta: 13px;
+
+  /* Layout: every section is a numbered label column plus a content column. */
+  --content-width: 1200px;
+  --rail-width: 200px;
+  --rail-gap: clamp(32px, 4vw, 64px);
   --gutter: clamp(20px, 4vw, 48px);
-  --section-space: clamp(72px, 10vw, 120px);
+  --section-space: clamp(64px, 8vw, 104px);
   --radius: 4px;
   --radius-card: 6px;
 }
@@ -46,6 +58,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
   color: var(--color-cream);
   background: var(--color-charcoal);
   -webkit-font-smoothing: antialiased;
