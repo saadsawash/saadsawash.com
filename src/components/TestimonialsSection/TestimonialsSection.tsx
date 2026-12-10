@@ -4,20 +4,15 @@ import type { Testimonial } from "@/content/site";
 
 import styles from "./TestimonialsSection.module.css";
 
-export type TestimonialsSectionProps = { testimonials: Testimonial[] };
+export type TestimonialsSectionProps = { testimonials: Testimonial[]; index: number };
 
 /** Quotes from people Saad has worked with. Renders nothing until real quotes exist. */
-export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) {
+export function TestimonialsSection({ testimonials, index }: TestimonialsSectionProps) {
   if (testimonials.length === 0) return null;
 
   return (
-    <Section labelledBy="testimonials-title">
-      <SectionHeading
-        id="testimonials-title"
-        eyebrow="What people say"
-        title="From the people"
-        accent="I've worked with."
-      />
+    <Section index={index} label="References" labelledBy="testimonials-title">
+      <SectionHeading id="testimonials-title" title="What people I've worked with say" />
       <div className={styles.grid}>
         {testimonials.map((t) => (
           <figure key={t.name} className={styles.quote}>
@@ -25,7 +20,8 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
               <p>{t.quote}</p>
             </blockquote>
             <figcaption className={styles.caption}>
-              <span className={styles.name}>{t.name}</span> · {t.org}
+              <span className={styles.name}>{t.name}</span>
+              <span>{t.org}</span>
             </figcaption>
           </figure>
         ))}

@@ -1,19 +1,15 @@
-.hero {
-  border-bottom: 1px solid var(--color-line-dark);
-}
-
 .inner {
   max-width: var(--content-width);
   margin-inline: auto;
-  padding: clamp(56px, 9vw, 110px) var(--gutter) clamp(56px, 8vw, 90px);
+  padding: clamp(48px, 8vw, 104px) var(--gutter) clamp(56px, 8vw, 96px);
 }
 
 .intro {
-  max-width: 620px;
-  margin: 30px 0 42px;
-  font-size: clamp(17px, 1.6vw, 20px);
+  max-width: 640px;
+  margin: 32px 0 40px;
+  font-size: var(--text-lead);
   line-height: 1.6;
-  color: var(--color-muted);
+  color: var(--color-text-soft);
 }
 
 .ctas {
@@ -22,35 +18,34 @@
   gap: 14px;
 }
 
+/* Credibility facts, set like the project facts so the page speaks one language. */
 .credits {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  margin: 70px 0 0;
-  font-size: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  justify-content: start;
+  gap: 16px clamp(32px, 5vw, 72px);
+  margin: clamp(56px, 7vw, 80px) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: 1.5;
+}
+
+.credit {
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line-dark);
+}
+
+.credit dt {
   color: var(--color-muted);
 }
 
-.org,
-.orgName {
-  font-weight: 600;
+.credit dd {
+  margin: 4px 0 0;
   color: var(--color-cream);
 }
 
-.org::before,
-.former::before {
-  content: "";
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  margin-right: 14px;
-  border-radius: 50%;
-  background: var(--color-gold);
-  vertical-align: middle;
-}
-
-/* The first organisation follows "Worked with" directly, without a dot. */
-.label + .org::before {
-  display: none;
+@media (max-width: 760px) {
+  .credits {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

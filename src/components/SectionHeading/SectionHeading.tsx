@@ -1,35 +1,24 @@
 import styles from "./SectionHeading.module.css";
 
 export type SectionHeadingProps = {
-  /** Small uppercase label above the heading, with a gold rule. */
-  eyebrow: string;
   /** Plain part of the heading. */
   title: string;
-  /** Italic gold phrase that ends the heading. */
+  /** Italic gold phrase that ends the heading. Reserved for the page title, so it stays special. */
   accent?: string;
+  /** Small label above the heading. The page title uses it; sections have the label column instead. */
+  eyebrow?: string;
   /** Heading level: 1 for the page title, 2 for sections. */
   level?: 1 | 2;
   /** Id for the heading, so a section can reference it with aria-labelledby. */
   id?: string;
-  /** Matches the background the heading sits on. */
-  tone?: "dark" | "light";
-  align?: "start" | "center";
 };
 
-/** Eyebrow label plus serif heading with an optional italic gold accent, the brand's signature pattern. */
-export function SectionHeading({
-  eyebrow,
-  title,
-  accent,
-  level = 2,
-  id,
-  tone = "dark",
-  align = "start",
-}: SectionHeadingProps) {
+/** Serif heading, with an optional label above and an italic gold accent for the page title. */
+export function SectionHeading({ title, accent, eyebrow, level = 2, id }: SectionHeadingProps) {
   const Heading = level === 1 ? "h1" : "h2";
   return (
-    <div className={`${styles.wrap} ${styles[tone]} ${styles[align]}`}>
-      <p className={styles.eyebrow}>{eyebrow}</p>
+    <div className={styles.wrap}>
+      {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
       <Heading id={id} className={level === 1 ? styles.display : styles.heading}>
         {title}
         {accent ? (

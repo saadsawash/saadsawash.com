@@ -14,8 +14,9 @@ All colors and type come from CSS variables in `src/app/globals.css`. Components
 | Token | Value | Use |
 |---|---|---|
 | `--color-charcoal` | `#1B1A18` | Page background |
-| `--color-cream` | `#EDE6DA` | Main text on dark |
-| `--color-paper` | `#F6F2EA` | Light sections |
+| `--color-cream` | `#EDE6DA` | Headings and key facts |
+| `--color-text-soft` | `#CDC6BA` | Reading text (paragraphs, summaries) |
+| `--color-paper` | `#F6F2EA` | Light backgrounds (wordmark only for now) |
 | `--color-gold` | `#C8A96A` | Accents, primary buttons, focus ring |
 | `--color-muted` | `#A79F92` | Supporting text on dark |
 | `--color-muted-dark` | `#6E685E` | Supporting text on light |
@@ -23,8 +24,15 @@ All colors and type come from CSS variables in `src/app/globals.css`. Components
 ## Type
 
 - **Headlines:** Newsreader (`--font-serif`), self-hosted with `next/font`. It stands in for Sitka, which is used in the logo but can't be licensed for the web.
-- **Body:** the visitor's system sans (`--font-sans`), so there's nothing extra to download.
-- **Accent:** an italic gold phrase ends most headlines, as on the LinkedIn banner.
+- **Body:** IBM Plex Sans (`--font-sans`) at 17px (`--text-body`).
+- **Labels and facts:** IBM Plex Mono (`--font-mono`) at 13px (`--text-meta`): section numbers, client, year, role, clocks.
+- **Accent:** the italic gold phrase appears once, in the page title, so it stays the signature.
+
+## Layout
+
+Every section uses `Section`: a numbered label column on the left ("01 Work") and content on the right.
+Section headings are plain statements of what's in the section, so the page can be skimmed by headings alone.
+Facts are set as mono label/value rows with hairlines, the same way everywhere (hero credits, project facts, clocks).
 
 ## Conventions
 

@@ -2,7 +2,6 @@ import { ContactSection } from "@/components/ContactSection/ContactSection";
 import { Hero } from "@/components/Hero/Hero";
 import { ProcessSection } from "@/components/ProcessSection/ProcessSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection/TestimonialsSection";
-import { TimeZoneSection } from "@/components/TimeZoneSection/TimeZoneSection";
 import { WorkSection } from "@/components/WorkSection/WorkSection";
 import {
   contactEmail,
@@ -15,6 +14,9 @@ import {
 } from "@/content/site";
 
 export default function HomePage() {
+  // Sections are numbered in order; testimonials drop out (and the count closes up) when there are none.
+  const hasTestimonials = testimonials.length > 0;
+
   return (
     <>
       <Hero
@@ -22,11 +24,15 @@ export default function HomePage() {
         primaryCta={{ label: "Start a project", href: "#contact" }}
         secondaryCta={{ label: "View LinkedIn profile", href: links.linkedin }}
       />
-      <WorkSection projects={projects} />
-      <ProcessSection steps={process} />
-      <TestimonialsSection testimonials={testimonials} />
-      <TimeZoneSection />
-      <ContactSection email={contactEmail} projectHref={links.projectEmail} replyTime={replyTime} />
+      <WorkSection index={1} projects={projects} />
+      <ProcessSection index={2} steps={process} />
+      <TestimonialsSection index={3} testimonials={testimonials} />
+      <ContactSection
+        index={hasTestimonials ? 4 : 3}
+        email={contactEmail}
+        projectHref={links.projectEmail}
+        replyTime={replyTime}
+      />
     </>
   );
 }

@@ -1,46 +1,26 @@
 .wrap {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-}
-
-.center {
-  align-items: center;
-  text-align: center;
+  gap: 22px;
+  color: var(--color-cream);
 }
 
 .eyebrow {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   margin: 0;
-  font-size: 13px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: 1.4;
+  color: var(--color-muted);
 }
 
 .eyebrow::before {
   content: "";
-  width: 40px;
-  height: 1.5px;
+  width: 32px;
+  height: 1px;
   background: var(--color-gold);
-}
-
-.dark {
-  color: var(--color-cream);
-}
-
-.light {
-  color: var(--color-charcoal);
-}
-
-.dark .eyebrow {
-  color: var(--color-muted);
-}
-
-/* Darker than the muted token so small text keeps 4.5:1 contrast on paper. */
-.light .eyebrow {
-  color: var(--color-ink-soft);
 }
 
 .heading,
@@ -52,22 +32,19 @@
 }
 
 .heading {
-  font-size: clamp(32px, 4.4vw, 44px);
-  line-height: 1.12;
+  max-width: 760px;
+  font-size: clamp(30px, 3.4vw, 40px);
+  line-height: 1.15;
 }
 
 .display {
-  max-width: 900px;
-  font-size: clamp(44px, 7vw, 76px);
-  line-height: 1.04;
+  max-width: 920px;
+  font-size: clamp(44px, 6.6vw, 80px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
 }
 
 .accent {
   font-style: italic;
   color: var(--color-gold);
-}
-
-/* Gold text is too faint on paper at small sizes; a deeper gold keeps contrast. */
-.light .accent {
-  color: var(--color-gold-deep);
 }

@@ -8,7 +8,7 @@ import { ContactSection } from "./ContactSection";
 const meta = preview.meta({
   title: "Sections/ContactSection",
   component: ContactSection,
-  args: { email: contactEmail, projectHref: links.projectEmail, replyTime },
+  args: { email: contactEmail, projectHref: links.projectEmail, replyTime, index: 4 },
 });
 
 export const Default = meta.story({
@@ -20,5 +20,11 @@ export const Default = meta.story({
       "mailto:saad@saadsawash.com",
     );
     await expect(canvas.getByText(/I reply within one working day/)).toBeInTheDocument();
+    await expect(canvas.getByRole("list", { name: /Current time in Kirkuk/ })).toBeInTheDocument();
   },
+});
+
+export const Mobile = meta.story({
+  args: { now: new Date("2026-01-15T12:00:00Z") },
+  globals: { viewport: { value: "mobile1" } },
 });

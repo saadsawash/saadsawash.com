@@ -1,4 +1,4 @@
-/** Time-zone helpers for the "Your morning, my afternoon" section. Pure and DST-aware. */
+/** Time-zone helpers for the live clocks in the contact section. Pure and DST-aware. */
 
 export const HOME_ZONE = "Asia/Baghdad";
 

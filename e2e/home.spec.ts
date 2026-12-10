@@ -39,11 +39,10 @@ test.describe("Homepage", () => {
     await page.goto("/");
     const headings = page.getByRole("heading", { level: 2 });
     await expect(headings).toHaveText([
-      "Real projects, start to finish.",
-      "Reliable is a process, not a promise.",
-      "From the people I've worked with.",
-      "Your morning, my afternoon.",
-      "Have something to build? Let's talk.",
+      "Selected client projects",
+      "How a project runs with me",
+      "What people I've worked with say",
+      "Have something to build? Tell me about it.",
     ]);
   });
 

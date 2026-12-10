@@ -1,11 +1,18 @@
 import preview from "#.storybook/preview";
 import { expect } from "storybook/test";
 
-import { TimeZoneSection } from "./TimeZoneSection";
+import { LiveClocks } from "./LiveClocks";
 
 const meta = preview.meta({
-  title: "Sections/TimeZoneSection",
-  component: TimeZoneSection,
+  title: "Components/LiveClocks",
+  component: LiveClocks,
+  decorators: [
+    (Story) => (
+      <div style={{ padding: 48, maxWidth: 480, background: "var(--color-charcoal)" }}>
+        <Story />
+      </div>
+    ),
+  ],
 });
 
 /** Fixed to 12:00 UTC in January: 15:00 in Kirkuk, London and New York on winter time. */

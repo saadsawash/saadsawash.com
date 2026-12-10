@@ -19,13 +19,18 @@ export const hero = {
   intro:
     "I plan and build the software your business runs on, with React, Next.js, TypeScript, Node.js and Python. Clear updates, no surprises, from Kirkuk to wherever you are.",
   workedWith: ["AvoCore Group", "YURA Health", "Horizon Labs"],
-  formerRole: { title: "Former programming instructor at", org: "Gate Training Center" },
+  formerRole: { title: "Programming instructor at", org: "Gate Training Center" },
 } as const;
 
 export type Project = {
   slug: string;
   name: string;
-  tag: string;
+  client: string;
+  year: string;
+  /** What Saad did on the project, in a few words. */
+  role: string;
+  /** Technologies used. Add once confirmed; the card shows the row only when it is set. */
+  stack?: string[];
   summary: string;
   image: { src: string; alt: string };
   url: string;
@@ -37,7 +42,9 @@ export const projects: Project[] = [
   {
     slug: "ezcommerce",
     name: "EzCommerce",
-    tag: "AvoCore Group · 2026",
+    client: "AvoCore Group",
+    year: "2026",
+    role: "Planning and development",
     summary: "Helped plan and fully developed the company website for EzCommerce, an AvoCore Group company.",
     image: { src: "/work/ezcommerce.png", alt: "The EzCommerce website homepage" },
     url: "https://ezcommerce.us",
@@ -45,7 +52,9 @@ export const projects: Project[] = [
   {
     slug: "analision",
     name: "Analision",
-    tag: "AvoCore Group · 2026",
+    client: "AvoCore Group",
+    year: "2026",
+    role: "Development from Figma designs",
     summary:
       "Built the website for an e-commerce warehouse management and analytics platform, from Figma designs.",
     image: { src: "/work/analision.png", alt: "The Analision website homepage" },

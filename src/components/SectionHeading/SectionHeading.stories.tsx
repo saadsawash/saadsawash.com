@@ -7,32 +7,24 @@ const meta = preview.meta({
   title: "Components/SectionHeading",
   component: SectionHeading,
   decorators: [
-    (Story, { args }) => (
-      <div
-        style={{
-          padding: 48,
-          background: args.tone === "light" ? "var(--color-paper)" : "var(--color-charcoal)",
-        }}
-      >
+    (Story) => (
+      <div style={{ padding: 48, background: "var(--color-charcoal)" }}>
         <Story />
       </div>
     ),
   ],
-  args: { eyebrow: "Selected work", title: "Real projects,", accent: "start to finish." },
+  args: { title: "Selected client projects" },
 });
 
-export const OnDark = meta.story({
+/** Section headings are plain statements, so the page can be skimmed by its headings alone. */
+export const Section = meta.story({
   play: async ({ canvas }) => {
-    const heading = canvas.getByRole("heading", { level: 2 });
-    await expect(heading).toHaveTextContent("Real projects, start to finish.");
-    await expect(canvas.getByText("start to finish.").tagName).toBe("EM");
+    await expect(canvas.getByRole("heading", { level: 2 })).toHaveTextContent("Selected client projects");
+    await expect(canvas.queryByRole("emphasis")).toBeNull();
   },
 });
 
-export const OnLight = meta.story({
-  args: { tone: "light", eyebrow: "How I work", title: "Reliable is a process,", accent: "not a promise." },
-});
-
+/** The page title is the one place the eyebrow and italic gold accent appear. */
 export const PageTitle = meta.story({
   args: {
     level: 1,
@@ -41,17 +33,9 @@ export const PageTitle = meta.story({
     accent: "for growing businesses.",
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("heading", { level: 1 })).toBeInTheDocument();
+    await expect(canvas.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Web apps, platforms and dashboards for growing businesses.",
+    );
+    await expect(canvas.getByText("for growing businesses.").tagName).toBe("EM");
   },
-});
-
-export const WithoutAccent = meta.story({
-  args: { accent: undefined, title: "Writing" },
-  play: async ({ canvas }) => {
-    await expect(canvas.queryByRole("emphasis")).toBeNull();
-  },
-});
-
-export const Centered = meta.story({
-  args: { align: "center", eyebrow: "Contact", title: "Have something to build?", accent: "Let's talk." },
 });

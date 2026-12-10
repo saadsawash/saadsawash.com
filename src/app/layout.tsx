@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
 import { hero, links } from "@/content/site";
 
-import { newsreader } from "./fonts";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
 const description = `${hero.eyebrow} building web apps, platforms and dashboards for growing businesses with React, Next.js, TypeScript, Node.js and Python.`;
@@ -34,11 +34,12 @@ export const viewport: Viewport = {
 const nav = [
   { label: "Work", href: "/#work" },
   { label: "How I work", href: "/#how-i-work" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={newsreader.variable}>
+    <html lang="en" className={fontVariables}>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

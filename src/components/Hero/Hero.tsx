@@ -14,7 +14,7 @@ export type HeroProps = {
   formerRole?: { title: string; org: string };
 };
 
-/** Page opener: positioning headline, one-paragraph pitch, client and recruiter paths, and credibility line. */
+/** Page opener: positioning headline, one-paragraph pitch, client and recruiter paths, and credibility facts. */
 export function Hero({ eyebrow, title, titleAccent, intro, primaryCta, secondaryCta, workedWith, formerRole }: HeroProps) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
@@ -27,19 +27,20 @@ export function Hero({ eyebrow, title, titleAccent, intro, primaryCta, secondary
             {secondaryCta.label}
           </ButtonLink>
         </div>
-        <p className={styles.credits}>
-          <span className={styles.label}>Worked with</span>
-          {workedWith.map((org) => (
-            <span key={org} className={styles.org}>
-              {org}
-            </span>
-          ))}
+        <dl className={styles.credits}>
+          <div className={styles.credit}>
+            <dt>Worked with</dt>
+            <dd>{workedWith.join(" · ")}</dd>
+          </div>
           {formerRole ? (
-            <span className={styles.former}>
-              {formerRole.title} <span className={styles.orgName}>{formerRole.org}</span>
-            </span>
+            <div className={styles.credit}>
+              <dt>Previously</dt>
+              <dd>
+                {formerRole.title} {formerRole.org}
+              </dd>
+            </div>
           ) : null}
-        </p>
+        </dl>
       </div>
     </section>
   );

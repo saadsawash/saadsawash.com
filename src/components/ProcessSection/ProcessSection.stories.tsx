@@ -8,7 +8,7 @@ import { ProcessSection } from "./ProcessSection";
 const meta = preview.meta({
   title: "Sections/ProcessSection",
   component: ProcessSection,
-  args: { steps: process },
+  args: { steps: process, index: 2 },
 });
 
 export const Default = meta.story({
