@@ -7,11 +7,20 @@ import {
   contactEmail,
   hero,
   links,
+  person,
   process,
   projects,
   replyTime,
   testimonials,
 } from "@/content/site";
+import { personJsonLd, serializeJsonLd } from "@/lib/structured-data";
+
+const jsonLd = personJsonLd({
+  ...person,
+  jobTitle: hero.eyebrow,
+  email: contactEmail,
+  sameAs: [links.linkedin],
+});
 
 export default function HomePage() {
   // Sections are numbered in order; testimonials drop out (and the count closes up) when there are none.
@@ -19,6 +28,7 @@ export default function HomePage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <Hero
         {...hero}
         primaryCta={{ label: "Start a project", href: "#contact" }}
